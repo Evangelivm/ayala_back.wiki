@@ -6,13 +6,13 @@
 
 ```env
 # Schema Principal (GRE, Facturas, Proyectos)
-DATABASE_URL="mysql://root:XXXperu2020XXX.@161.132.54.103:3306/ayala2025"
+DATABASE_URL="mysql://usuario:password@host:3306/ayala2025"
 
 # Schema Secundario (Kardex Combustible)
-DATABASE_URL_SECOND="mysql://root:XXXperu2020XXX.@161.132.54.103:3306/fuel_kardex_system"
+DATABASE_URL_SECOND="mysql://usuario:password@host:3306/fuel_kardex_system"
 
 # Schema Terciario (Inventarios)
-DATABASE_URL_THIRD="mysql://root:XXXperu2020XXX.@161.132.54.103:3306/inventariosayala2025"
+DATABASE_URL_THIRD="mysql://usuario:password@host:3306/inventariosayala2025"
 ```
 
 ### Servidor y Frontend
@@ -33,23 +33,23 @@ NODE_ENV=development  # development | production
 #### Producción (RUC para Guías de Remisión)
 
 ```env
-NUBEFACT_API_URL="https://api.nubefact.com/api/v1/95267f88-51f0-4d9d-bbc5-afda969e3005"
-NUBEFACT_CONSULTAR_URL="https://api.nubefact.com/api/v1/95267f88-51f0-4d9d-bbc5-afda969e3005"
-NUBEFACT_TOKEN="756af1346b594cd18d2814efd56b16d25a445b5ce8bb4cc1a3cf319b4a35dd63"
+NUBEFACT_API_URL="https://api.nubefact.com/api/v1/TU_ID_PRODUCCION"
+NUBEFACT_CONSULTAR_URL="https://api.nubefact.com/api/v1/TU_ID_PRODUCCION"
+NUBEFACT_TOKEN="TU_TOKEN_PRODUCCION"
 ```
 
 #### Desarrollo (RUC para Facturas)
 
 ```env
-NUBEFACT_API_URL_2="https://api.nubefact.com/api/v1/5dd48d51-b1ee-4fa1-b865-7904dadf6cd9"
-NUBEFACT_CONSULTAR_URL_2="https://api.nubefact.com/api/v1/5dd48d51-b1ee-4fa1-b865-7904dadf6cd9"
-NUBEFACT_TOKEN_2="beb88d0d22d442cf81f5158730d25195b7466aa5a85543a6b5d464fd9ed2f269"
+NUBEFACT_API_URL_2="https://api.nubefact.com/api/v1/TU_ID_DESARROLLO"
+NUBEFACT_CONSULTAR_URL_2="https://api.nubefact.com/api/v1/TU_ID_DESARROLLO"
+NUBEFACT_TOKEN_2="TU_TOKEN_DESARROLLO"
 ```
 
 ### Kafka
 
 ```env
-KAFKA_URL=161.132.54.103:9092
+KAFKA_URL=host:9092
 ```
 
 ### Dropbox
@@ -57,9 +57,9 @@ KAFKA_URL=161.132.54.103:9092
 #### Opción 1: Con Refresh Token (Recomendado)
 
 ```env
-DROPBOX_APP_KEY="kah385bksv0g6ic"
-DROPBOX_APP_SECRET="nfnb1tlpkwkbsfk"
-DROPBOX_REFRESH_TOKEN="-9r22Tr8vXwAAAAAAAAAAXVeRm3mnIO5HuuIU8Nm13OA0TtkrxW1cIeEx1jv3rrF"
+DROPBOX_APP_KEY="TU_APP_KEY"
+DROPBOX_APP_SECRET="TU_APP_SECRET"
+DROPBOX_REFRESH_TOKEN="TU_REFRESH_TOKEN"
 DROPBOX_ROOT_FOLDER="/SISTEMCPE/ayala-ordenes"
 ```
 
@@ -570,7 +570,7 @@ sudo systemctl status mysql
 cat .env | grep DATABASE_URL
 
 # Probar conexión manual
-mysql -h 161.132.54.103 -u root -p ayala2025
+mysql -h tu_host -u root -p ayala2025
 ```
 
 ### Problema: Error de conexión a Kafka
@@ -580,7 +580,7 @@ mysql -h 161.132.54.103 -u root -p ayala2025
 docker ps | grep kafka
 
 # Verificar conectividad
-telnet 161.132.54.103 9092
+telnet tu_kafka_host 9092
 
 # Ver logs de Kafka
 docker logs <kafka-container-id>

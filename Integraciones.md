@@ -13,16 +13,16 @@ NUBEFACT es un proveedor de servicios de facturación electrónica autorizado po
 
 #### Producción (RUC para GRE)
 ```env
-NUBEFACT_API_URL="https://api.nubefact.com/api/v1/95267f88-51f0-4d9d-bbc5-afda969e3005"
-NUBEFACT_CONSULTAR_URL="https://api.nubefact.com/api/v1/95267f88-51f0-4d9d-bbc5-afda969e3005"
-NUBEFACT_TOKEN="756af1346b594cd18d2814efd56b16d25a445b5ce8bb4cc1a3cf319b4a35dd63"
+NUBEFACT_API_URL="https://api.nubefact.com/api/v1/TU_ID_PRODUCCION"
+NUBEFACT_CONSULTAR_URL="https://api.nubefact.com/api/v1/TU_ID_PRODUCCION"
+NUBEFACT_TOKEN="TU_TOKEN_PRODUCCION"
 ```
 
 #### Desarrollo (RUC para Facturas)
 ```env
-NUBEFACT_API_URL_2="https://api.nubefact.com/api/v1/5dd48d51-b1ee-4fa1-b865-7904dadf6cd9"
-NUBEFACT_CONSULTAR_URL_2="https://api.nubefact.com/api/v1/5dd48d51-b1ee-4fa1-b865-7904dadf6cd9"
-NUBEFACT_TOKEN_2="beb88d0d22d442cf81f5158730d25195b7466aa5a85543a6b5d464fd9ed2f269"
+NUBEFACT_API_URL_2="https://api.nubefact.com/api/v1/TU_ID_DESARROLLO"
+NUBEFACT_CONSULTAR_URL_2="https://api.nubefact.com/api/v1/TU_ID_DESARROLLO"
+NUBEFACT_TOKEN_2="TU_TOKEN_DESARROLLO"
 ```
 
 ### Endpoints Utilizados
@@ -158,9 +158,9 @@ Dropbox se utiliza para almacenar documentos adjuntos (PDFs de facturas, órdene
 
 #### Opción 1: Con Refresh Token (Recomendado)
 ```env
-DROPBOX_APP_KEY="kah385bksv0g6ic"
-DROPBOX_APP_SECRET="nfnb1tlpkwkbsfk"
-DROPBOX_REFRESH_TOKEN="-9r22Tr8vXwAAAAAAAAAAXVeRm3mnIO5HuuIU8Nm13OA0TtkrxW1cIeEx1jv3rrF"
+DROPBOX_APP_KEY="TU_APP_KEY"
+DROPBOX_APP_SECRET="TU_APP_SECRET"
+DROPBOX_REFRESH_TOKEN="TU_REFRESH_TOKEN"
 DROPBOX_ROOT_FOLDER="/SISTEMCPE/ayala-ordenes"
 ```
 
@@ -263,7 +263,7 @@ Kafka se utiliza para procesar GRE y facturas de manera asíncrona, desacoplando
 ### Configuración
 
 ```env
-KAFKA_URL=161.132.54.103:9092
+KAFKA_URL=tu_kafka_host:9092
 ```
 
 ### Topics Utilizados
@@ -491,10 +491,10 @@ Aunque no es una integración "externa" en el sentido estricto, MySQL es un serv
 
 ### Configuración
 
-**Host**: `161.132.54.103`
+**Host**: `tu_mysql_host`
 **Puerto**: `3306`
 **Usuario**: `root`
-**Contraseña**: `XXXperu2020XXX.`
+**Contraseña**: `TU_PASSWORD`
 
 **Schemas**:
 - `ayala2025` - Principal
@@ -516,10 +516,10 @@ MySQL 8.0+
 
 ```bash
 # Backup completo
-mysqldump -h 161.132.54.103 -u root -p --databases ayala2025 fuel_kardex_system inventariosayala2025 > backup_$(date +%Y%m%d).sql
+mysqldump -h tu_mysql_host -u root -p --databases ayala2025 fuel_kardex_system inventariosayala2025 > backup_$(date +%Y%m%d).sql
 
 # Restaurar
-mysql -h 161.132.54.103 -u root -p < backup_20250122.sql
+mysql -h tu_mysql_host -u root -p < backup_20250122.sql
 ```
 
 ---

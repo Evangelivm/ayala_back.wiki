@@ -1,6 +1,6 @@
 # APIs y Endpoints - Documentación Completa
 
-Base URL: `http://localhost:3001` (desarrollo) o `http://161.132.54.103:3001` (producción)
+Base URL: `http://localhost:3001` (desarrollo) o `http://tu_servidor:3001` (producción)
 
 ---
 
